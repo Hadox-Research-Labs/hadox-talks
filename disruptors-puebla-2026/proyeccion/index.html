@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="Proyección y control remoto de la charla de Edgar Valdés en Disruptors Puebla 2026.">
+  <title>La paradoja de la empresa perfecta · Proyección</title>
+  <link rel="stylesheet" href="stage.css">
+  <script src="stage.js" defer></script>
+</head>
+<body>
+  <main id="stage-page" hidden>
+    <header class="bar">
+      <a href="../">Hadox Talks</a>
+      <span>Disruptors Puebla 2026</span>
+    </header>
+    <div id="stage" tabindex="0" aria-label="Pantalla de proyección">
+      <div id="slide">
+        <img id="poster" width="1920" height="576" alt="La paradoja de la empresa perfecta" src="media/01.webp">
+        <video id="animation" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" hidden></video>
+      </div>
+      <div id="questions" hidden>
+        <h2>Preguntas</h2>
+        <iframe id="game-monitor" title="Monitor en vivo de El Puente de Luz" allow="fullscreen"></iframe>
+      </div>
+    </div>
+    <div class="stage-info"><strong id="stage-title"></strong><output id="stage-count"></output></div>
+    <nav aria-label="Controles de proyección" class="controls">
+      <button data-action="previous">Anterior</button>
+      <button data-action="next">Siguiente</button>
+      <button id="fullscreen">Pantalla completa</button>
+      <button id="pair">Control desde el celular</button>
+      <button data-action="questions">Preguntas</button>
+    </nav>
+    <section id="pairing" aria-labelledby="pair-title" hidden>
+      <div>
+        <h2 id="pair-title">Conecta tu celular</h2>
+        <p>Escanea el QR con el celular que usarás para avanzar las láminas.</p>
+        <p>También puedes abrir el <a href="?control=1">control remoto</a> e introducir este código.</p>
+        <code id="pair-code"></code>
+        <button id="copy-link">Copiar enlace privado</button>
+      </div>
+      <img id="pair-qr" width="185" height="185" alt="Código QR privado del control remoto">
+    </section>
+    <p id="stage-status" role="status"></p>
+    <noscript>Activa JavaScript para usar la presentación.</noscript>
+  </main>
+  <main id="remote-page" hidden>
+    <header class="bar"><a href="../">Hadox Talks</a><span>Control remoto</span></header>
+    <section class="remote-content">
+      <h1>Control de la charla</h1>
+      <form id="connect">
+        <label for="code">Código que aparece en la pantalla de proyección</label>
+        <input id="code" required maxlength="10" minlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button type="submit" class="primary">Conectar</button>
+      </form>
+      <section id="remote-controls" aria-label="Controles del celular" hidden>
+        <output id="remote-count"></output>
+        <h2 id="remote-title"></h2>
+        <div class="remote-step">
+          <button data-action="previous">Anterior</button>
+          <button class="primary" data-action="next">Siguiente</button>
+        </div>
+        <button data-action="questions">Ir a Preguntas</button>
+      </section>
+      <p id="remote-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
