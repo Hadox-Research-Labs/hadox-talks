@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lee y escucha La paradoja de la empresa perfecta, la charla de Edgar Valdés en Disruptors Puebla 2026, con diez láminas sincronizadas.">
+<link rel="canonical" href="https://hadox-research-labs.github.io/hadox-talks/disruptors-puebla-2026/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hadox Talks">
+<meta property="og:title" content="La paradoja de la empresa perfecta">
+<meta property="og:description" content="Charla de Edgar Valdés en Disruptors Puebla 2026, con audio, texto y diez láminas sincronizadas.">
+<meta property="og:url" content="https://hadox-research-labs.github.io/hadox-talks/disruptors-puebla-2026/">
+<meta property="og:image" content="https://hadox-research-labs.github.io/hadox-talks/disruptors-puebla-2026/slides/lamina-01.webp">
+<title>La paradoja de la empresa perfecta · Disruptors Puebla 2026</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ed;--ink:#172322;--muted:#4e6260;--line:#c9cfca;--accent:#276358;--dark:#102c28;--bright:#c7f0d7;--bar:4.7rem;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 1.5rem)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+button,select,input{font:inherit}
+button,select,input[type=range]{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{width:min(100% - 3.5rem,80rem);margin-inline:auto}
+header{padding:clamp(3.1rem,8vw,7.8rem) 0 clamp(2.6rem,6vw,5rem);background:var(--dark);color:var(--paper)}
+.event{margin:0 0 clamp(1.4rem,4vw,2.9rem);color:var(--bright);text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.86rem}
+h1{font:400 clamp(3rem,8.5vw,7.3rem)/.97 var(--serif);letter-spacing:-.065em;max-width:12ch;margin:0;text-wrap:balance}
+.player{position:sticky;top:0;z-index:3;background:#164137;color:var(--paper);box-shadow:0 2px 5px #102c2829}
+.player-inner{display:grid;grid-template-columns:auto auto minmax(3rem,1fr) auto auto auto;gap:.85rem;align-items:center;min-height:var(--bar)}
+.player button,.player select{border:1px solid #a1bfb0;border-radius:.22rem;background:transparent;color:inherit;min-height:44px;padding:.3rem .72rem}
+.player .play{background:var(--bright);color:var(--dark);font-weight:750;border-color:var(--bright);min-width:7rem}
+.player button:hover,.player select:hover,.player button[aria-pressed=true]{background:#2e6858}
+.player .play:hover{background:#def9e8}
+.player select option{background:#164137;color:#fff}
+#position{width:100%;margin:0;height:44px;accent-color:var(--bright)}
+#clock{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.87rem}
+#message{margin:0;color:#fff2bb;font-size:.9rem}
+#message:not(:empty){padding:0 0 .65rem}
+.layout{display:grid;grid-template-columns:minmax(18rem,29rem) minmax(0,42rem);gap:clamp(1.5rem,4vw,5rem);padding-block:2.2rem 5rem}
+aside{min-width:0}
+.rail{position:sticky;top:calc(var(--bar) + 1.1rem)}
+.slides{margin:0 0 1.7rem}
+.slides figure{margin:0}
+.slides img{display:block;width:100%;height:auto;aspect-ratio:10/3;background:#0c0c0d}
+.slides figcaption{display:flex;justify-content:space-between;gap:.7rem;min-height:3.1rem;padding:.65rem 0 .45rem;color:var(--ink);font-size:.9rem;line-height:1.35}
+.slides figcaption span:first-child{font-weight:650}
+#slide-count{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.slide-controls{display:flex;gap:.55rem;flex-wrap:wrap}
+.slide-controls button{border:1px solid var(--accent);border-radius:.2rem;background:transparent;color:var(--accent);min-height:44px;padding:.42rem .68rem}
+.slide-controls button:hover:not(:disabled){background:#dcece1}
+.slide-controls button:disabled{cursor:default;opacity:.46}
+.layout.is-slides{display:block;min-height:65vh}
+.layout.is-slides .rail{position:static}
+.layout.is-slides article,.layout.is-slides nav{display:none}
+.layout.is-slides .slides figcaption{font-size:1.06rem;min-height:2.8rem}
+#reader-shell.is-fullscreen{background:#0c0c0d;color:var(--paper);height:100%;overflow:auto}
+#reader-shell.fullscreen-fallback{position:fixed;inset:0;z-index:20;overscroll-behavior:contain}
+.is-fullscreen .player{background:#151717;box-shadow:none}
+.is-fullscreen .player-inner{grid-template-columns:auto auto minmax(3rem,1fr) auto}
+.is-fullscreen #mode,.is-fullscreen #follow{display:none}
+.is-fullscreen .layout{width:min(100% - 2rem,calc((100dvh - 13rem) * 3.3333));min-height:0;padding-block:1rem .6rem}
+.is-fullscreen .slides{margin-bottom:0}
+.is-fullscreen .slides figcaption,.is-fullscreen #slide-count{color:var(--paper)}
+.is-fullscreen .slide-controls button{border-color:#a1bfb0;color:var(--paper)}
+.is-fullscreen .slide-controls button:hover:not(:disabled){background:#164137}
+.is-fullscreen #fullscreen{margin-inline-start:auto}
+nav h2{margin:0 0 .6rem;color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.11em}
+nav ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+nav a{display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-height:44px;padding:.52rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:.93rem}
+nav a:hover,nav a[aria-current=true]{color:var(--accent);text-decoration:underline;text-underline-offset:.22rem}
+nav time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+article{min-width:0}
+.section{margin:0 0 2.65rem}
+.section h2{margin:0 0 1rem;padding-bottom:.55rem;border-bottom:1px solid var(--line);font-size:1rem;color:var(--accent)}
+.section p{font:400 clamp(1.24rem,2.25vw,1.49rem)/1.61 var(--serif);margin:0 0 1.05rem;position:relative;border-radius:.14rem}
+.section p.active{background:#dcece1;outline:.35rem solid #dcece1;box-shadow:-.56rem 0 0 .1rem var(--accent)}
+@media(max-width:850px){
+:root{--bar:6.5rem}
+.wrap{width:calc(100% - 2.5rem)}
+.layout{display:block;padding-top:1.6rem}
+.rail{position:static}
+nav{margin-bottom:2.25rem}
+.player-inner{grid-template-columns:repeat(6,minmax(0,1fr));gap:.22rem .42rem;padding:.35rem 0;font-size:.91rem}
+.player .play{grid-column:1/3;grid-row:1;min-width:0;justify-self:stretch}
+#clock{grid-column:3/5;grid-row:1;justify-self:center}
+#rate{grid-column:5/7;grid-row:1;justify-self:end}
+#position{grid-column:1/3;grid-row:2;height:44px}
+#follow{grid-column:3/5;grid-row:2;white-space:nowrap}
+#mode{grid-column:5/7;grid-row:2}
+.is-fullscreen .player-inner{grid-template-columns:repeat(6,minmax(0,1fr))}
+.is-fullscreen #position{grid-column:1/-1;height:36px}
+.is-fullscreen .layout{width:calc(100% - 1.6rem)}
+}
+@media(max-width:380px){
+.wrap{width:calc(100% - 1.6rem)}
+.player button,.player select{padding-inline:.45rem}
+#clock{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="event">Disruptors Puebla 2026</p><h1>La paradoja de la empresa perfecta</h1></div></header>
+<div id="reader-shell">
+<div class="player" role="region" aria-label="Reproductor del discurso">
+<div class="wrap">
+<audio id="audio" preload="metadata" src="discurso.mp3"></audio>
+<div class="player-inner">
+<button class="play" id="play" type="button">Escuchar</button>
+<output id="clock" for="position">0:00 / 15:31</output>
+<input id="position" type="range" min="0" max="931.97" step="0.1" value="0" aria-label="Posición de reproducción">
+<select id="rate" aria-label="Velocidad de reproducción">
+<option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+</select>
+<button id="follow" type="button" aria-pressed="false" title="Desplazar el texto al ritmo de la narración">Seguir texto</button>
+<button id="mode" type="button" aria-pressed="false" aria-controls="lectura">Láminas</button>
+</div>
+<p id="message" role="status"></p>
+<noscript><audio controls preload="none" src="discurso.mp3" aria-label="Locución del discurso"></audio></noscript>
+</div>
+</div>
+<main class="wrap layout" id="lectura">
+<aside><div class="rail">
+<section class="slides" aria-label="Láminas del discurso">
+<figure>
+<img id="slide-image" src="slides/lamina-01.webp" alt="Una cadena de acero que se cierra sobre sí misma" width="2560" height="768">
+<figcaption><span id="slide-title">La paradoja de la empresa perfecta</span><span id="slide-count">1 / 10</span></figcaption>
+</figure>
+<div class="slide-controls">
+<button type="button" id="slide-prev" disabled>Anterior</button>
+<button type="button" id="slide-next">Siguiente</button>
+<button type="button" id="fullscreen" aria-pressed="false">Pantalla completa</button>
+</div>
+</section>
+<nav aria-label="Secciones del discurso"><h2>En este discurso</h2><ol>
+<li><a href="#empresa" data-start="0.102">El experimento de la empresa perfecta<time datetime="PT0S">0:00</time></a></li>
+<li><a href="#tecnologia" data-start="196.327">Tecnología y poder económico<time datetime="PT196S">3:16</time></a></li>
+<li><a href="#ia" data-start="434.74">La empresa con inteligencia artificial<time datetime="PT434S">7:14</time></a></li>
+<li><a href="#hadox" data-start="695.162">La paradoja alcanza a Hadox<time datetime="PT695S">11:35</time></a></li>
+<li><a href="#complementariedad" data-start="762.468">Personas y máquinas<time datetime="PT762S">12:42</time></a></li>
+</ol></nav></div></aside>
+<article aria-label="Texto completo">
+<section class="section" id="empresa"><h2>El experimento de la empresa perfecta</h2>
+<p data-start="0.102">Imaginemos que queremos construir la empresa más inteligente del mundo. Contratamos a las personas más brillantes, reunimos el conocimiento más avanzado y ponemos a su disposición todos los recursos necesarios.</p>
+<p data-start="14.253">Probablemente terminaríamos construyendo algo parecido a Google o SpaceX.</p>
+<p data-start="19.704">Pero la historia nos demuestra que ni la inteligencia, ni la experiencia, ni el poder garantizan la supervivencia. Google ha tenido productos que fracasaron; SpaceX necesitó experimentar repetidamente para alcanzar sus objetivos; Kongō Gumi perdió su independencia después de catorce siglos de existencia.</p>
+<p data-start="39.652">¿Por qué? Porque ninguna organización puede sustituir completamente la interacción con la realidad mediante su capacidad intelectual.</p>
+<p data-start="48.57">La realidad cambia. Para sobrevivir necesitamos adaptarnos; para adaptarnos necesitamos explorar y experimentar. La experimentación genera retroalimentación, nos permite aprender, corregir nuestros modelos y desarrollar nuevas capacidades.</p>
+<p data-start="65.85">Pero imaginemos que nuestra empresa es tan inteligente y tan exitosa que consigue transformar la propia realidad a la que intenta adaptarse.</p>
+<p data-start="74.369">Eso hizo Ford. No solamente fabricó automóviles: contribuyó a transformar las ciudades, la economía, la movilidad y los hábitos de millones de personas.</p>
+<p data-start="85.812">Estamos ante un fenómeno de coevolución. La empresa transforma su entorno y el entorno transforma a la empresa.</p>
+<p data-start="93.918">Sin embargo, para alcanzar ese nivel de éxito, Ford tuvo que especializarse. Construyó fábricas, maquinaria, cadenas de suministro, estructuras organizacionales y formas de pensamiento extraordinariamente eficientes para resolver un problema específico.</p>
+<p data-start="111.469">Esa especialización le dio una enorme ventaja competitiva, pero también restringió sus posibilidades futuras. Retroceder o cambiar de dirección se volvió cada vez más costoso.</p>
+<p data-start="123.647">Y entonces ocurre algo fascinante: aparecen otros agentes capaces de aprovechar el conocimiento acumulado, recombinarlo con nuevas ideas y responder a las necesidades del mundo que Ford había contribuido a crear.</p>
+<p data-start="137.023">General Motors no necesitó reinventar el automóvil. Pudo aprovechar una industria ya desarrollada y competir ofreciendo variedad, diseño, financiamiento y diferenciación.</p>
+<p data-start="148.879">En términos evolutivos, Ford había contribuido a construir nuevos nichos que otros agentes podían explotar.</p>
+<p data-start="156.108"><strong>La gran paradoja: la especialización que te permite transformar el mundo puede convertirse en aquello que limita tu capacidad para adaptarte al mundo que has transformado.</strong></p>
+<p data-start="166.482">No significa que cambiar sea imposible, sino que la trayectoria recorrida condiciona las posibilidades futuras.</p>
+<p data-start="174.059">Por eso la evolución no culmina necesariamente en un agente perfecto. Continúa generando diversidad, recombinación, especialización y nuevas formas de organización.</p>
+<p data-start="185.567">La perfección empresarial, entendida como un estado definitivo, resulta contradictoria con la naturaleza dinámica y evolutiva del sistema en el que la empresa existe.</p>
+</section>
+<section class="section" id="tecnologia"><h2>Tecnología y poder económico</h2>
+<p data-start="196.327">Y todo este argumento lo hemos construido sin introducir todavía la inteligencia artificial.</p>
+<p data-start="202.436">Si tener a las personas más inteligentes del mundo no garantiza construir la empresa perfecta, cambiemos las condiciones de nuestro experimento. Imaginemos ahora que tenemos la tecnología más poderosa de nuestra época, independientemente de la inteligencia de las personas que integran nuestra empresa.</p>
+<p data-start="221.624">Para entender lo que eso significa, regresemos a la historia de la humanidad.</p>
+<p data-start="227.01">Hace aproximadamente un millón de años, nuestros antepasados ya utilizaban el fuego. Dominar el fuego significó adquirir la capacidad de transformar la materia, cocinar alimentos, producir calor y habitar territorios antes inaccesibles. Hoy, ese principio de transformación energética sigue presente en nuestras industrias. ¿Quién controlaba aquella tecnología? Las comunidades que poseían y transmitían el conocimiento necesario para utilizarla.</p>
+<p data-start="258.102">Hace unos 5,500 años aparece la rueda. La humanidad adquiere la capacidad de transportar cargas con menor esfuerzo y transmitir movimiento y fuerza mediante mecanismos. Hoy encontramos ese principio en motores, turbinas y maquinaria industrial. Su fabricación dependía de artesanos especializados.</p>
+<p data-start="279.559">Prácticamente en esa misma época aparece la escritura en Mesopotamia. La humanidad adquiere una nueva capacidad para almacenar información fuera del cerebro humano y transmitirla entre generaciones. Los templos y los palacios aprovecharon esa tecnología para administrar recursos, recaudar tributos y gobernar territorios. Hoy ese principio sostiene nuestros sistemas jurídicos, científicos e informáticos.</p>
+<p data-start="306.995">La metalurgia nos permitió transformar las propiedades de los materiales. Quienes controlaban las minas, los hornos y el conocimiento de los herreros adquirieron ventajas económicas y militares. Hoy, prácticamente toda nuestra infraestructura física depende de esa capacidad.</p>
+<p data-start="325.539">A finales del siglo XIII aparecen los relojes mecánicos europeos. La humanidad adquiere una capacidad creciente para sincronizar sus actividades. Los monasterios, las autoridades municipales y, posteriormente, las fábricas aprovecharon esa tecnología. Hoy, desde los mercados financieros hasta las telecomunicaciones, nuestra civilización depende de una sincronización extraordinariamente precisa.</p>
+<p data-start="353.425">Observemos cómo va cambiando la naturaleza del poder tecnológico. Primero encontramos comunidades; después, especialistas, instituciones religiosas, Estados y gremios.</p>
+<p data-start="366.015">Pero entonces ocurre una transformación económica fundamental: la exclusividad tecnológica permite acumular riqueza no solamente por aquello que producimos, sino por poseer una capacidad productiva que los demás no tienen.</p>
+<p data-start="379.933">Esa diferencia permite acumular capital, contratar trabajadores, ampliar la producción y conquistar mercados. Y genera, además, un incentivo económico para desarrollar nuevas tecnologías y conservar su exclusividad.</p>
+<p data-start="395.332">Así se consolida una forma de empresa cuyo propósito es producir, ampliar, explotar y defender una ventaja tecnológica.</p>
+<p data-start="403.554">Y aquí llegamos al punto fundamental de nuestra transición: durante milenios, la humanidad desarrolló tecnologías para resolver problemas. Ahora también construye organizaciones cuyo negocio consiste en desarrollar y controlar tecnologías que otros todavía no poseen.</p>
+<p data-start="420.964">La tecnología genera una asimetría de capacidades. La exclusividad convierte esa asimetría en poder económico. Y la empresa se convierte en una estructura organizada para reproducir ese poder.</p>
+</section>
+<section class="section" id="ia"><h2>La empresa con inteligencia artificial</h2>
+<p data-start="434.74">Ahora sí, señoras y señores, combinemos nuestros dos experimentos.</p>
+<p data-start="440.204">Tenemos a las personas más inteligentes y capaces del mundo y ponemos en sus manos la tecnología más poderosa que ha creado la humanidad: la inteligencia artificial.</p>
+<p data-start="450.603">Vamos a usar nuestra inteligencia artificial para identificar las mejores oportunidades comerciales, optimizar nuestros procesos, anticipar las necesidades de nuestros clientes, reducir costos y desarrollar nuevas tecnologías. Y vamos a hacerlo extraordinariamente bien.</p>
+<p data-start="468.644">Nuestra empresa comienza a crecer, desplaza competidores, modifica cadenas productivas, transforma mercados laborales, altera hábitos de consumo y genera nuevas necesidades.</p>
+<p data-start="480.745">¡Magnífico! Estamos cambiando el mundo.</p>
+<p data-start="484.869">Pero un momento: ¿no era precisamente ese mundo el que nuestra inteligencia artificial estaba intentando comprender y predecir?</p>
+<p data-start="492.755">Bueno, no hay problema. Actualicemos nuestra inteligencia artificial con la información de ese nuevo mundo. Volvemos a optimizar nuestra empresa, volvemos a intervenir en la realidad y volvemos a transformarla. Y entonces tenemos que actualizar nuevamente nuestra inteligencia artificial.</p>
+<p data-start="512.497">Cuanto más exitosa es nuestra empresa transformando la realidad, más rápido puede quedar obsoleta su propia representación de esa realidad.</p>
+<p data-start="521.694">Esto no es simplemente una ocurrencia filosófica: Brian Arthur, del Santa Fe Institute, explica que los agentes económicos modifican continuamente sus estrategias en respuesta a los resultados que ellos mismos producen colectivamente. La economía no es una realidad terminada que espera ser descubierta; es una realidad en permanente construcción.</p>
+<p data-start="543.821">John Sterman, del MIT, estudia la resistencia a las intervenciones en sistemas complejos.</p>
+<p data-start="550.316">David Wolpert, también del Santa Fe Institute, identifica límites matemáticos fundamentales a las capacidades de predicción y control de los sistemas físicos de cómputo. No basta con aumentar indefinidamente la capacidad computacional para garantizar predicciones infalibles sobre cualquier sistema.</p>
+<p data-start="569.363">Y hay algo todavía más provocador: en 2024, Anil Doshi y Oliver Hauser publicaron en Science Advances un experimento en el que el acceso a la inteligencia artificial mejoró la creatividad individual en la escritura de relatos, pero redujo la diversidad colectiva de las historias producidas.</p>
+<p data-start="587.687">Imaginemos entonces que, en nuestra búsqueda de la máxima eficiencia, conseguimos que todas las personas extraordinariamente inteligentes usen la misma inteligencia artificial, consulten información semejante, converjan en estrategias similares y persigan los mismos indicadores.</p>
+<p data-start="605.355">Podríamos terminar aumentando la capacidad individual mientras reducimos la diversidad intelectual de nuestra organización.</p>
+<p data-start="612.765">¡Contratamos a las personas más brillantes del mundo para conseguir que todas piensen cada vez más parecido!</p>
+<p data-start="619.633">Recordemos lo que le ocurrió a Ford: su especialización le permitió transformar el mundo, pero también restringió su capacidad de adaptarse al mundo que había contribuido a crear.</p>
+<p data-start="630.471">Ahora imaginen a Ford con una inteligencia artificial extraordinariamente poderosa dedicada a perfeccionar la producción del Modelo T. Podría haber fabricado el Modelo T más barato, más rápido y más eficiente de toda la historia. Podría haber perfeccionado extraordinariamente bien un producto que el mercado estaba dejando de querer.</p>
+<p data-start="651.54">Y aquí aparece una ironía todavía mayor: quizá hemos construido la empresa con mayor capacidad de especialización de toda la historia y, precisamente por ello, hemos construido una organización con el potencial de especializarse en sus propios errores a una velocidad sin precedentes.</p>
+<p data-start="669.247">No es un destino inevitable de la inteligencia artificial. Es una posibilidad que surge cuando confundimos inteligencia con conocimiento absoluto, optimización con adaptación y capacidad tecnológica con control de la realidad.</p>
+<p data-start="684.04">Pero ahí tenemos el absurdo que estábamos buscando: <strong>construimos la empresa perfecta para un mundo que deja de existir, en parte, porque esa empresa funciona perfectamente.</strong></p>
+</section>
+<section class="section" id="hadox"><h2>La paradoja alcanza a Hadox</h2>
+<p data-start="695.162">Entonces, después de todo este ejercicio, parece que nos quedan solamente dos opciones.</p>
+<p data-start="701.734">La primera: construimos efectivamente la empresa con las personas más inteligentes del mundo y la tecnología más poderosa de la humanidad.</p>
+<p data-start="710.806">Una empresa capaz de transformar la realidad, pero que, al transformarla, modifica las condiciones que le permitieron alcanzar su superioridad.</p>
+<p data-start="720.239">Una empresa que, en su búsqueda de la máxima eficiencia, puede reducir su propia diversidad y erosionar las diferencias de capacidades de las que obtiene su ventaja económica.</p>
+<p data-start="731.051">Es decir, una empresa que convierte su propia ventaja competitiva en combustible para funcionar, hasta terminar consumiéndola.</p>
+<p data-start="739.118">Llevemos esa contradicción al extremo. Imaginemos una empresa extraordinariamente inteligente, tecnológicamente formidable, capaz de generar conocimiento y transformar la realidad, pero incapaz de convertir esas capacidades en ganancias.</p>
+<p data-start="755.033">Una empresa que no gana ni un peso.</p>
+<p data-start="757.945">Señoras y señores, les presento a Hadox Research Labs.</p>
+</section>
+<section class="section" id="complementariedad"><h2>Personas y máquinas</h2>
+<p data-start="762.468">Pero nos queda otra posibilidad.</p>
+<p data-start="765.2">Tenemos que cuestionar la premisa de que existe una inteligencia superior a otra, independientemente del problema que enfrenta.</p>
+<p data-start="773.406">Imaginemos que la inteligencia artificial supera al ser humano en todas las capacidades que actualmente podemos medir. Concedámosle incluso eso.</p>
+<p data-start="783.459">¿Significa que una organización integrada exclusivamente por inteligencias artificiales estaría mejor adaptada a la realidad que una organización integrada por humanos y máquinas?</p>
+<p data-start="794.464">No necesariamente. Porque estamos confundiendo la superioridad de un componente con la superioridad del sistema que lo contiene.</p>
+<p data-start="803.046">Pensemos en un ecosistema. No está constituido exclusivamente por los organismos más inteligentes, los más fuertes o los más eficientes. Su funcionamiento depende de las relaciones entre organismos con capacidades profundamente diferentes. La ventaja del conjunto no puede deducirse simplemente de las capacidades individuales de sus componentes.</p>
+<p data-start="826.68">Traslademos esto a la empresa.</p>
+<p data-start="829.245">Si una inteligencia artificial y un ser humano tienen capacidades diferentes, pueden competir cuando intentan desempeñar la misma función, pero también pueden complementarse cuando desempeñan funciones distintas. Y esa complementariedad puede generar capacidades que ninguno posee por separado.</p>
+<p data-start="848.149">Pero tampoco tenemos garantizado que esa combinación sea superior. Tenemos que descubrirlo mediante la experimentación. Volvemos, inevitablemente, al principio de nuestra conferencia.</p>
+<p data-start="861.59">Y aquí aparece una contradicción bastante bonita.</p>
+<p data-start="865.379">Llevamos años preguntándonos si la inteligencia artificial será superior a la inteligencia humana, cuando acabamos de dedicar toda esta discusión a mostrar por qué la superioridad individual no garantiza la superioridad de una organización.</p>
+<p data-start="879.593">Quizá estamos intentando responder la pregunta equivocada.</p>
+<p data-start="883.768">El problema empresarial del siglo XXI no es descubrir cuál de las dos inteligencias es superior, sino descubrir qué podemos construir con sus diferencias.</p>
+<p data-start="893.549">Por eso, la próxima vez que incorporen inteligencia artificial a sus empresas, no se pregunten solamente qué actividades humanas pueden sustituir, cuánto dinero pueden ahorrar o cuánto pueden incrementar su productividad.</p>
+<p data-start="907.209">Pregúntense qué nuevas capacidades pueden emerger de la interacción entre las personas y las máquinas. Capacidades que ninguna de las dos tendría por separado.</p>
+<p data-start="917.634">Y experimenten para descubrirlas.</p>
+<p data-start="920.624">Porque una cosa es incorporar inteligencia artificial a una empresa, otra es automatizarla y otra, completamente diferente, es hacerla colectivamente más inteligente.</p>
+</section>
+</article>
+</main>
+</div>
+<script>
+const audio = document.querySelector('#audio');
+const play = document.querySelector('#play');
+const position = document.querySelector('#position');
+const clock = document.querySelector('#clock');
+const rate = document.querySelector('#rate');
+const follow = document.querySelector('#follow');
+const message = document.querySelector('#message');
+const layout = document.querySelector('#lectura');
+const mode = document.querySelector('#mode');
+const readerShell = document.querySelector('#reader-shell');
+const fullscreen = document.querySelector('#fullscreen');
+const slideImage = document.querySelector('#slide-image');
+const slideTitle = document.querySelector('#slide-title');
+const slideCount = document.querySelector('#slide-count');
+const slidePrev = document.querySelector('#slide-prev');
+const slideNext = document.querySelector('#slide-next');
+const slides = [{"start": 0, "title": "La paradoja de la empresa perfecta", "alt": "Portada con una cadena de acero que se cierra sobre sí misma.", "file": "slides/lamina-01.webp"}, {"start": 0.102, "title": "¿La empresa más inteligente del mundo?", "alt": "Un equipo se reúne en torno a un plano.", "file": "slides/lamina-02.webp"}, {"start": 74.369, "title": "Ford introduce la línea móvil de montaje", "alt": "1913. El tiempo de producción del Modelo T baja de 14 horas a 95 minutos. Reconstrucción visual.", "file": "slides/lamina-03.webp"}, {"start": 196.327, "title": "Cinco tecnologías que dieron poder", "alt": "Fuego, rueda, escritura, metalurgia y reloj mecánico.", "file": "slides/lamina-04.webp"}, {"start": 434.74, "title": "El ciclo de la IA", "alt": "La IA optimiza, la empresa actúa y el entorno cambia. La IA vuelve a aprender.", "file": "slides/lamina-05.webp"}, {"start": 569.363, "title": "Mejores relatos. Más parecidos.", "alt": "293 relatos analizados por Doshi y Hauser en Science Advances, 2024.", "file": "slides/lamina-06.webp"}, {"start": 619.633, "title": "Una empresa perfecta para un mundo que deja de existir", "alt": "Una línea de montaje acaba frente a un vacío.", "file": "slides/lamina-07.webp"}, {"start": 757.945, "title": "Hadox Research Labs", "alt": "Cero pesos en el experimento mental. Escena ilustrada.", "file": "slides/lamina-08.webp"}, {"start": 762.468, "title": "Dos inteligencias", "alt": "Personas y máquinas colaboran sobre un instrumento.", "file": "slides/lamina-09.webp"}, {"start": 883.768, "title": "¿Qué pueden hacer juntos?", "alt": "Experimenten. Tres prototipos en una mesa de trabajo.", "file": "slides/lamina-10.webp"}];
+const paragraphs = [...document.querySelectorAll('article p')];
+const starts = paragraphs.map(p => Number(p.dataset.start));
+const links = [...document.querySelectorAll('nav a')];
+const chapterLink = new Map(links.map(link => [link.hash.slice(1), link]));
+const duration = Number(position.max);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const storageKey = 'disruptors-puebla-2026-reader';
+let active = -1;
+let currentChapter;
+let following = false;
+let savedSecond = -1;
+let shownSlide = -1;
+let readingScroll;
+let wasInSlides;
+let scrollBeforeFullscreen;
+
+function formatTime(seconds) {
+  const value = Math.max(0, Math.floor(seconds));
+  return Math.floor(value / 60) + ':' + String(value % 60).padStart(2, '0');
+}
+function scrollToActive() {
+  if (layout.classList.contains('is-slides')) return;
+  paragraphs[active]?.scrollIntoView({block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+}
+function showSlideAt(time) {
+  let index = slides.length - 1;
+  while (index > 0 && slides[index].start > time) index--;
+  if (index === shownSlide) return;
+  const slide = slides[index];
+  shownSlide = index;
+  slideImage.alt = slide.alt;
+  if (slideImage.getAttribute('src') !== slide.file) slideImage.src = slide.file;
+  slideTitle.textContent = slide.title;
+  slideCount.textContent = (index + 1) + ' / ' + slides.length;
+  slidePrev.disabled = index === 0;
+  slideNext.disabled = index === slides.length - 1;
+}
+function seekToSlide(index) {
+  if (!slides[index]) return;
+  const time = slides[index].start;
+  audio.currentTime = time;
+  showSlideAt(time);
+  if (following && !audio.paused) scrollToActive();
+}
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({time: audio.ended ? 0 : audio.currentTime, rate: rate.value}));
+  } catch {}
+}
+function render() {
+  const time = audio.currentTime;
+  showSlideAt(time);
+  position.value = time;
+  clock.value = formatTime(time) + ' / ' + formatTime(duration);
+  position.setAttribute('aria-valuetext', formatTime(time) + ' de ' + formatTime(duration));
+  let i = starts.findIndex(start => start > time) - 1;
+  if (i === -2) i = starts.length - 1;
+  if (audio.ended) i = -1;
+  if (i !== active) {
+    paragraphs[active]?.classList.remove('active');
+    active = i;
+    const paragraph = paragraphs[active];
+    paragraph?.classList.add('active');
+    const nextChapter = chapterLink.get(paragraph?.closest('section').id);
+    currentChapter?.removeAttribute('aria-current');
+    nextChapter?.setAttribute('aria-current', 'true');
+    currentChapter = nextChapter;
+    if (following && !audio.paused) scrollToActive();
+  }
+  const second = Math.floor(time);
+  if (second !== savedSecond && audio.readyState) {
+    savedSecond = second;
+    save();
+  }
+}
+function markPlayback() {
+  play.textContent = audio.paused ? 'Escuchar' : 'Pausar';
+  render();
+}
+let saved;
+try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+if ([...rate.options].some(option => option.value === saved?.rate)) rate.value = saved.rate;
+audio.playbackRate = Number(rate.value);
+showSlideAt(0);
+function restorePosition() {
+  if (saved?.time > 0 && saved.time < duration - 1 && !audio.currentTime) audio.currentTime = saved.time;
+  render();
+}
+if (audio.readyState) restorePosition();
+else audio.addEventListener('loadedmetadata', restorePosition, {once: true});
+
+play.addEventListener('click', async () => {
+  if (!audio.paused) { audio.pause(); return; }
+  message.textContent = '';
+  try {
+    await audio.play();
+    if (following) scrollToActive();
+  } catch { message.textContent = 'No se pudo iniciar el audio. Intenta de nuevo.'; }
+});
+position.addEventListener('input', () => { audio.currentTime = Number(position.value); render(); });
+rate.addEventListener('change', () => { audio.playbackRate = Number(rate.value); save(); });
+follow.addEventListener('click', () => {
+  following = !following;
+  follow.setAttribute('aria-pressed', String(following));
+  if (following) scrollToActive();
+});
+function setSlideView(expanded, scroll = true) {
+  if (expanded) readingScroll = window.scrollY;
+  layout.classList.toggle('is-slides', expanded);
+  mode.setAttribute('aria-pressed', String(expanded));
+  mode.textContent = expanded ? 'Texto' : 'Láminas';
+  if (!scroll) return;
+  if (expanded) { layout.scrollIntoView({block: 'start'}); return; }
+  if (following && !audio.paused) scrollToActive();
+  else window.scrollTo({top: readingScroll, behavior: 'instant'});
+}
+mode.addEventListener('click', () => setSlideView(!layout.classList.contains('is-slides')));
+function restoreReader() {
+  if (wasInSlides === undefined) return;
+  readerShell.classList.remove('is-fullscreen', 'fullscreen-fallback');
+  fullscreen.setAttribute('aria-pressed', 'false');
+  fullscreen.textContent = 'Pantalla completa';
+  if (!wasInSlides) setSlideView(false, false);
+  wasInSlides = undefined;
+  window.scrollTo({top: scrollBeforeFullscreen, behavior: 'instant'});
+  fullscreen.focus({preventScroll:true});
+}
+function leaveFullscreen() {
+  if (document.fullscreenElement === readerShell) {
+    document.exitFullscreen().catch(() => { message.textContent = 'Usa Esc para salir de pantalla completa.'; });
+  } else restoreReader();
+}
+fullscreen.addEventListener('click', async () => {
+  if (wasInSlides !== undefined) { leaveFullscreen(); return; }
+  wasInSlides = layout.classList.contains('is-slides');
+  scrollBeforeFullscreen = window.scrollY;
+  if (!wasInSlides) setSlideView(true, false);
+  readerShell.classList.add('is-fullscreen');
+  fullscreen.setAttribute('aria-pressed', 'true');
+  fullscreen.textContent = 'Salir de pantalla completa';
+  if (document.fullscreenEnabled && readerShell.requestFullscreen) {
+    try { await readerShell.requestFullscreen(); return; } catch {}
+  }
+  if (wasInSlides !== undefined) readerShell.classList.add('fullscreen-fallback');
+});
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement !== readerShell && !readerShell.classList.contains('fullscreen-fallback')) restoreReader();
+});
+document.addEventListener('keydown', event => {
+  if (wasInSlides === undefined) return;
+  if (event.key === 'Escape' && readerShell.classList.contains('fullscreen-fallback')) {
+    event.preventDefault();
+    restoreReader();
+  }
+  if (event.target.matches?.('input, select') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    seekToSlide(shownSlide + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+slidePrev.addEventListener('click', () => seekToSlide(shownSlide - 1));
+slideNext.addEventListener('click', () => seekToSlide(shownSlide + 1));
+for (const link of links) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    audio.currentTime = Number(link.dataset.start);
+    render();
+  });
+}
+audio.addEventListener('timeupdate', render);
+audio.addEventListener('seeked', render);
+for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, markPlayback);
+audio.addEventListener('error', () => { message.textContent = 'El audio no está disponible en este momento.'; });
+window.addEventListener('pagehide', () => { if (audio.readyState) save(); });
+</script>
+</body>
+</html>
