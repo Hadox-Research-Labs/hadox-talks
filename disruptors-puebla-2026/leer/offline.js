@@ -1,8 +1,12 @@
-const cacheName = 'hadox-disruptors-reader-v1';
+const cacheName = 'hadox-disruptors-reader-v2';
 const readerUrl = new URL('./', self.location.href).href;
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.add(readerUrl)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.add(readerUrl)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', event => {
