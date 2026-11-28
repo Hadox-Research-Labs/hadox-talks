@@ -15,7 +15,13 @@ button:disabled {opacity:.38;cursor:default}
 #poster {display:block;width:100%;height:100%}
 #animation {position:absolute;top:0;left:50%;width:50%;height:100%;object-fit:fill}
 #questions {position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#0b0e12}
-#questions h2 {margin:0;padding:.3rem 1rem;border-bottom:1px solid #292f39;color:var(--accent);font-size:clamp(1rem,2.6vw,2rem)}
+.questions-heading {display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.25rem;flex-wrap:wrap;padding:.4rem clamp(1rem,3vw,2.5rem);border-bottom:1px solid #292f39}
+.questions-heading h2 {margin:0;color:var(--accent);font-size:clamp(1.25rem,2.8vw,2.25rem);line-height:1.1}
+.speaker {display:flex;align-items:center;gap:.75rem;margin:0;font-style:normal}
+.speaker img {flex:none;display:block;width:3.4rem;height:3.4rem;object-fit:cover;object-position:center 12%;border:1px solid #43474e}
+.speaker strong {display:block;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.2}
+.speaker-links {display:flex;flex-wrap:wrap;gap:.15rem .85rem;font-size:clamp(.88rem,1.35vw,1.05rem);line-height:1.5}
+.speaker-links a {color:var(--ink);white-space:nowrap}
 #game-monitor {width:100%;height:100%;border:0}
 #stage:not(:fullscreen):not(.fullscreen-fallback):has(#questions:not([hidden])) {aspect-ratio:auto;min-height:max(44rem,75dvh)}
 #stage:fullscreen,#stage.fullscreen-fallback {width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
@@ -42,4 +48,6 @@ button:disabled {opacity:.38;cursor:default}
 .primary {background:var(--accent);color:#211a03;border-color:var(--accent);font-weight:750}
 @media(max-width:680px) {
   #stage:not(:fullscreen):not(.fullscreen-fallback):has(#questions:not([hidden])) {min-height:70dvh}
+  .questions-heading {padding-block:.65rem}
+  .speaker-links a {display:inline-flex;align-items:center;min-height:2.75rem}
 }

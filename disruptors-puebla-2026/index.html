@@ -25,8 +25,11 @@ a{color:inherit}
 header{padding:clamp(3.1rem,8vw,7.8rem) 0 clamp(2.6rem,6vw,5rem);background:var(--dark);color:var(--paper)}
 .event{margin:0 0 clamp(1.4rem,4vw,2.9rem);color:var(--bright);text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.86rem}
 h1{font:400 clamp(3rem,8.5vw,7.3rem)/.97 var(--serif);letter-spacing:-.065em;max-width:12ch;margin:0;text-wrap:balance}
-.stage-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.6rem;padding:.55rem .9rem;border-radius:.22rem;background:var(--bright);color:var(--dark);font-weight:750;text-decoration:none}
+.event-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.35rem;margin:1.6rem 0 0}
+.event-actions a{display:inline-flex;align-items:center;min-height:44px}
+.stage-link{padding:.55rem .9rem;border-radius:.22rem;background:var(--bright);color:var(--dark);font-weight:750;text-decoration:none}
 .stage-link:hover{text-decoration:underline}
+.event-video{color:var(--bright);text-underline-offset:.25em}
 .player{position:sticky;top:0;z-index:3;background:#164137;color:var(--paper);box-shadow:0 2px 5px #102c2829}
 .player-inner{display:grid;grid-template-columns:auto auto minmax(3rem,1fr) auto auto auto;gap:.85rem;align-items:center;min-height:var(--bar)}
 .player button,.player select{border:1px solid #a1bfb0;border-radius:.22rem;background:transparent;color:inherit;min-height:44px;padding:.3rem .72rem}
@@ -101,7 +104,7 @@ nav{margin-bottom:2.25rem}
 </style>
 </head>
 <body>
-<header><div class="wrap"><p class="event">Disruptors Puebla 2026</p><h1>La paradoja de la empresa perfecta</h1><p><a class="stage-link" href="proyeccion/">Abrir presentación para proyectar</a></p></div></header>
+<header><div class="wrap"><p class="event">Disruptors Puebla 2026</p><h1>La paradoja de la empresa perfecta</h1><p class="event-actions"><a class="stage-link" href="proyeccion/">Abrir presentación para proyectar</a><a class="event-video" href="https://es.linkedin.com/posts/disruptors-m%C3%A9xico_disruptors-humanintelligence-inteligenciaartificial-activity-7532296562283057152-VRsZ">Ver el video de Disruptors México</a></p></div></header>
 <div id="reader-shell">
 <div class="player" role="region" aria-label="Reproductor del discurso">
 <div class="wrap">
